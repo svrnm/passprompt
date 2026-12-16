@@ -39,37 +39,41 @@ class Strength(unittest.TestCase):
         self.assertEqual(len(set(d.WORDS)), len(d.WORDS))
         self.assertGreaterEqual(d.SLOTS * math.log2(len(d.WORDS)), 64)
 
-    def test_words_and_template_come_from_secrets(self):
+    def test_words_come_from_secrets(self):
         with mock.patch.object(d.secrets, "choice", side_effect=lambda seq: seq[0]) as choice:
             d.generate()
-        self.assertEqual([c.args[0] is d.WORDS for c in choice.call_args_list], [False] + [True] * d.SLOTS)
+        self.assertEqual(sum(c.args[0] is d.WORDS for c in choice.call_args_list), d.SLOTS)
 
     def test_random_part_survives_bcrypt_cutoff(self):
-        for before, _ in d.TEMPLATES:
-            with self.subTest(before):
-                self.assertLessEqual(len(before) + d.SLOTS * (LONGEST + 1), 72)
+        self.assertLessEqual(d.SLOTS * (LONGEST + 1), 72)
 
 
 class Generate(unittest.TestCase):
-    def test_unique_ascii_and_ends_in_digit(self):
+    def test_unique_and_satisfies_password_rules(self):
         found = {d.generate() for _ in range(1000)}
         self.assertEqual(len(found), 1000)
         for pw in found:
-            self.assertTrue(pw.isascii() and pw[-1].isdigit() and " " not in pw, pw)
+            self.assertTrue(pw.isascii() and pw[0].isupper() and any(c.isdigit() for c in pw), pw)
+            self.assertTrue(pw.endswith(tuple(d.ENDINGS)), pw)
 
     def test_max_length_holds_for_worst_case_words(self):
         with mock.patch.object(d, "WORDS", ["x" * LONGEST]):
-            for limit in (59, 64, 72, 90):
-                for _ in range(100):
-                    self.assertLessEqual(len(d.generate("-", limit)), limit)
+            for sep in (" ", "-", ""):
+                for limit in (62, 64, 72, 92, 102):
+                    for _ in range(100):
+                        self.assertLessEqual(len(d.generate(sep, limit)), limit)
+
+    def test_weak_endings_only_when_needed(self):
+        self.assertTrue(all(d.generate(max_length=95).endswith(tuple(d.ENDINGS)) for _ in range(100)))
+        self.assertTrue(d.generate(max_length=64).endswith(tuple(d.SHORT_ENDINGS)))
 
     def test_too_short_is_refused(self):
-        for limit in (58, 0, -1):
-            with self.assertRaisesRegex(ValueError, "at least 59"):
+        for limit in (61, 0, -1):
+            with self.assertRaisesRegex(ValueError, "at least 62"):
                 d.generate(max_length=limit)
 
     def test_separator(self):
-        self.assertIn("-", d.generate("-"))
+        self.assertRegex(d.generate("-"), r"^[A-Za-z0-9-]+$")
         self.assertTrue(d.separator("") == "" and d.separator("_") == "_")
         for bad in ("ab", "a", "1", "é", "\n"):
             with self.subTest(bad), self.assertRaises(d.argparse.ArgumentTypeError):

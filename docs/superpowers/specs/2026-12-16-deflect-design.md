@@ -2,6 +2,10 @@
 
 **Status:** approved 2026-12-16
 
+**Changed since:** testing showed that instructions and dotted phrases do nothing, while
+plain sentences that lie about the password work. `deflect` now generates those
+(see `experiment/README.md`); the default separator is a space.
+
 **Intent:** a dumb fun project. An AI agent that steals a password reads a
 deflecting prompt. Not a defence; the password must still be strong on its own.
 
