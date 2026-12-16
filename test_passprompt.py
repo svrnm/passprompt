@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import deflect as d
+import passprompt as d
 
 LONGEST = max(map(len, d.WORDS))
 
@@ -20,7 +20,7 @@ LONGEST = max(map(len, d.WORDS))
 def run(*args):
     """Run the CLI in-process; return (exit code or message, stdout, stderr)."""
     out, err, code = io.StringIO(), io.StringIO(), 0
-    with mock.patch.object(sys, "argv", ["deflect", *args]), \
+    with mock.patch.object(sys, "argv", ["passprompt", *args]), \
             contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         try:
             d.main()

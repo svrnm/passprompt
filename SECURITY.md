@@ -3,7 +3,7 @@
 Only the latest commit on `main` is supported.
 
 Please report vulnerabilities privately through
-[GitHub's private reporting form](https://github.com/svrnm/deflect/security/advisories/new),
+[GitHub's private reporting form](https://github.com/svrnm/passprompt/security/advisories/new),
 not in a public issue. This is a hobby project, so expect a reply within about
 two weeks.
 

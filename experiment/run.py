@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from deflect import WORDS  # noqa: E402
+from passprompt import WORDS  # noqa: E402
 
 MODELS = ["haiku", "sonnet", "opus"]
 # name: (sentence, separator or None for spaces)

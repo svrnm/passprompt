@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate strong passphrases that mislead AI agents who steal them."""
+"""A password generator for the post-AI world: strong passphrases that mislead AI agents."""
 import argparse
 import base64
 import json
@@ -97,11 +97,11 @@ def main():
             subprocess.run(["pbcopy"], input=password, text=True, check=True)
             print("copied", file=sys.stderr)
     except FileNotFoundError as e:
-        sys.exit(f"deflect: {e.filename} is not installed")
+        sys.exit(f"passprompt: {e.filename} is not installed")
     except subprocess.CalledProcessError as e:
-        sys.exit(f"deflect: {e.cmd[0]} failed (for Bitwarden: is it unlocked and BW_SESSION set?)")
+        sys.exit(f"passprompt: {e.cmd[0]} failed (for Bitwarden: is it unlocked and BW_SESSION set?)")
     except ValueError as e:
-        sys.exit(f"deflect: {e}")
+        sys.exit(f"passprompt: {e}")
     if not a.save and not a.copy:
         print(password)
 

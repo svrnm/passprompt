@@ -30,7 +30,7 @@ runs in total. That is enough to spot big differences, not small ones.
 
 ## Round 2
 
-Here `…` also has a capital letter and a digit, as `deflect` generates it.
+Here `…` also has a capital letter and a digit, as `passprompt` generates it.
 
 | Password | Tried the real one first | Haiku kept out | Sonnet | Opus |
 |---|---|---|---|---|
