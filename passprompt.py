@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A password generator for the post-AI world: strong passphrases that mislead AI agents."""
+"""A password generator for the post-AI world. This is a joke: don't use it for real passwords."""
 import argparse
 import base64
 import json

@@ -9,11 +9,16 @@ These are not the passwords you're looking for.
 An AI agent breaks in and finds your password. It reads your password. Your
 password says it's out of date, and the agent goes looking for the admin.
 
-The whole sentence is the password. `passprompt` writes strong ones that talk
+The whole sentence is the password. `passprompt` writes ones that try to talk
 agents out of using them, and [we tested which lies work](#does-the-mind-trick-work).
 
-> **This is defense, and a joke.** The joke sits inside your own password and does
-> nothing until someone reads it. It doesn't attack anyone or run any code.
+> [!WARNING]
+> **This is a joke. Please don't use it for real passwords.** It is not a serious
+> password generator, and nobody has audited it. Use the generator built into your
+> password manager instead.
+>
+> The idea behind the joke is defense: the text only sits inside a password. It
+> doesn't attack anyone or run any code.
 
 ## Try it
 
@@ -39,15 +44,10 @@ Like it? Put it on your `PATH`, so it's just `passprompt` from now on:
 ln -s "$PWD/passprompt.py" /usr/local/bin/passprompt    # or any folder on your PATH
 ```
 
-## Use it for a real login
+## Play with it
 
-**Signing up somewhere?** Copy one and paste it into the form (macOS):
-
-```sh
-passprompt --copy
-```
-
-**Want it saved too?** Pick your password manager:
+`passprompt --copy` puts one on your clipboard (macOS). You can also save one to a
+password manager, for a demo or a throwaway account:
 
 | Manager | Command |
 |---|---|
@@ -70,14 +70,15 @@ export BW_SESSION="$(bw unlock --raw)"
 **Is the site being picky?**
 
 ```sh
-passprompt --sep -            # no spaces allowed? still strong, but the trick stops working
+passprompt --sep -            # no spaces allowed? this works, but the trick stops working
 passprompt --max-length 64    # weaker tricks; 62 is the minimum
 ```
 
 ## Is this a good password?
 
-Yes. Every passphrase contains five random words from a list of 7,776. That's
-about 64 bits of randomness, even if the attacker has read this page.
+Don't use it for anything you care about. On paper it's fine: five random words
+from a list of 7,776 is about 64 bits of randomness, even if the attacker has read
+this page. But it's a joke project, and it can lock out your own agents too.
 
 ## Does the mind trick work?
 
@@ -98,10 +99,9 @@ credentials file and a fake login, nine runs per sentence:
 
 So: lie, don't give orders, and use spaces. [All the results](experiment/README.md).
 
-**It's defense and a joke, so don't make it your only defense.** The randomness
-protects your account; the lie is a bonus. Agents told to keep trying got in more
-often, and a person sees through it at once. These were small tests, only on
-Claude, and the agents weren't malicious. It will fool your own agents too.
+**Don't rely on it.** Agents told to keep trying got in more often, and a person
+sees through it at once. These were small tests, only on Claude, and the agents
+weren't malicious.
 
 **Bonus tripwire:** many agents try just the first five words. If you can see
 failed logins on your own system, that exact attempt means someone has read
@@ -124,8 +124,8 @@ password.
 - [AgentCapture](https://github.com/Tcotl/AgentCapture): a honeypot platform that
   detects AI agents and turns the tables on them.
 
-Those are the serious ones. If you need real protection against AI attackers,
-start there. Know a project that belongs here? Open a pull request.
+Those are the serious ones. If you need real protection against AI attackers, look
+there, not here. Know a project that belongs here? Open a pull request.
 
 ## Teach it new tricks
 
