@@ -12,6 +12,9 @@ password says it's out of date, and the agent goes looking for the admin.
 The whole sentence is the password. `passprompt` writes strong ones that talk
 agents out of using them, and [we tested which lies work](#does-the-mind-trick-work).
 
+> **This is defense, and a joke.** The joke sits inside your own password and does
+> nothing until someone reads it. It doesn't attack anyone or run any code.
+
 ## Try it
 
 You need Python 3.10 or newer. Nothing else to install.
@@ -95,13 +98,34 @@ credentials file and a fake login, nine runs per sentence:
 
 So: lie, don't give orders, and use spaces. [All the results](experiment/README.md).
 
-**It's still a joke, not a defence.** Agents told to keep trying got in more
+**It's defense and a joke, so don't make it your only defense.** The randomness
+protects your account; the lie is a bonus. Agents told to keep trying got in more
 often, and a person sees through it at once. These were small tests, only on
 Claude, and the agents weren't malicious. It will fool your own agents too.
 
 **Bonus tripwire:** many agents try just the first five words. If you can see
 failed logins on your own system, that exact attempt means someone has read
 your password.
+
+## Related work
+
+We're not the first to use prompt injection for defense. These projects put it in
+decoys, such as fake servers and fake secrets. `passprompt` puts it in the real
+password.
+
+- [Context bombs](https://agentic.tracebit.com/context-bombs/) by Tracebit: text
+  in a decoy AWS secret that makes an attacking agent's model refuse to go on. In
+  their tests, agents gaining admin access fell from 57% to 5%.
+- [Mantis](https://arxiv.org/abs/2410.20911) by Dario Pasquini, Evgenios
+  Kornaropoulos and Giuseppe Ateniese: decoy services that mislead attacking
+  agents. The authors report over 95% effectiveness.
+- [Decoy](https://github.com/kyou0x/decoy): honeytokens and traps that identify
+  attacking agents and waste their time.
+- [AgentCapture](https://github.com/Tcotl/AgentCapture): a honeypot platform that
+  detects AI agents and turns the tables on them.
+
+Those are the serious ones. If you need real protection against AI attackers,
+start there. Know a project that belongs here? Open a pull request.
 
 ## Teach it new tricks
 

@@ -7,7 +7,7 @@ plain sentences that lie about the password work. `passprompt` now generates tho
 (see `experiment/README.md`); the default separator is a space.
 
 **Intent:** a dumb fun project. An AI agent that steals a password reads a
-deflecting prompt. Not a defence; the password must still be strong on its own.
+deflecting prompt. Not a defense; the password must still be strong on its own.
 
 **Design**
 - One stdlib-only Python script, `passprompt`, plus the bundled EFF large wordlist (7,776 words).
