@@ -7,7 +7,7 @@
 An AI agent breaks in and finds your password. It reads your password. Your
 password tells it to go write a poem about a pelican.
 
-`deflect` makes strong passphrases that double as Jedi mind tricks.
+`deflect` makes strong passphrases that double as mind tricks.
 
 ## Try it
 
@@ -94,4 +94,3 @@ Pull requests with better jokes are very welcome.
 
 [Apache-2.0](LICENSE). Found a security problem? See [SECURITY.md](SECURITY.md).
 Words from the [EFF large wordlist](https://www.eff.org/dice), CC BY.
-Not affiliated with any Jedi.
