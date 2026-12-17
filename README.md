@@ -122,7 +122,8 @@ with better lies are welcome.
 
 [@svrnm](https://github.com/svrnm) and
 [@timonissen-bit](https://github.com/timonissen-bit). It started with a conversation
-about misleading malicious AI agents by giving them a prompt to work on, and we
+about [Agents Play Games](https://agentic.tracebit.com/agents-play-games/), where
+Tracebit distracted AI attackers with video games that promised an access key. We
 wondered what would happen if the password itself was the prompt.
 
 ## License
