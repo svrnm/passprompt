@@ -3,7 +3,7 @@
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2147"/><stop offset=".6" stop-color="#c4576a"/><stop offset="1" stop-color="#f6a45c"/></linearGradient></defs>
 <style>
 text{font:600 22px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#221a36;text-anchor:middle}
-.say,#bot,.eye,#arm,.hide,.jump,#note,.back{animation:12s linear infinite}
+.say,#bot,.eye,#arm,.hide,.jump{animation:12s linear infinite}
 .say{opacity:0}
 .a{animation-name:a}.b{animation-name:b}.c{animation-name:c}.d{animation-name:d}
 @keyframes a{0%,8%{opacity:0}9.5%,22%{opacity:1}23.5%,100%{opacity:0}}
@@ -21,10 +21,6 @@ text{font:600 22px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;f
 @keyframes hide{0%,8%{transform:none}11%,80%{transform:translateX(var(--in)) scaleY(.86)}84%,97%{transform:none}100%{transform:none}}
 .jump{animation-name:jump}
 @keyframes jump{0%,12%{transform:none}13%{transform:translateX(-2px)}14%{transform:translateX(2px)}15%{transform:translateX(-2px)}16%{transform:translateX(2px)}17%{transform:translateX(-2px)}18%{transform:translateX(2px)}19%,84%{transform:none}86%{transform:translateY(-26px)}88%{transform:none}90%{transform:translateY(-26px)}92%{transform:none}94%{transform:translateY(-18px)}96%,100%{transform:none}}
-#note{animation-name:note;animation-timing-function:ease-in-out}
-@keyframes note{0%,83%{transform:none}85%{transform:scale(.05,1.5)}87%,97%{transform:scale(1.95)}99%,100%{transform:none}}
-.back{opacity:0;animation-name:back;animation-timing-function:step-end}
-@keyframes back{0%{opacity:0}85%{opacity:1}98%,100%{opacity:0}}
 .face{fill:#221a36}.leg{stroke:#221a36;stroke-width:4;stroke-linecap:round;fill:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.b{opacity:1}#arm{transform:rotate(-8deg)}}
 </style>
@@ -39,11 +35,10 @@ text{font:600 22px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;f
 <path class="leg" d="M-5 -8V0M7 -8V0"/><path d="M0 -50V-8M0 -14H14M0 -27H11" stroke="#7fe3ff" stroke-width="10" fill="none"/><circle cx="0" cy="-72" r="25" fill="#7fe3ff"/>
 <circle class="face" cx="-7" cy="-75" r="4"/><circle class="face" cx="11" cy="-75" r="4"/><path class="leg" d="M-3 -63Q2 -57 8 -63" style="stroke-width:3"/>
 </g></g></g>
-<g transform="translate(196 388)"><g class="hide" style="--in:46px"><g class="jump" style="animation-delay:.24s"><g id="note">
+<g transform="translate(196 388)"><g class="hide" style="--in:46px"><g class="jump" style="animation-delay:.24s">
 <path class="leg" d="M-13 -10V0M13 -10V0"/><path d="M-32 -74H32V-20L22 -10H-32Z" fill="#fff08a"/><path d="M32 -20L22 -20V-10Z" fill="#d9c65a"/>
 <g><text y="-52" style="font-size:13px">hunter2</text><circle class="face" cx="-9" cy="-38" r="4"/><circle class="face" cx="11" cy="-38" r="4"/><path class="leg" d="M-4 -26Q1 -21 6 -26" style="stroke-width:3"/></g>
-<g class="back"><path d="M-32 -74H32V-20L22 -10H-32Z" fill="#fff08a"/><path d="M32 -20L22 -20V-10Z" fill="#d9c65a"/><text y="-56" style="font-size:7.8px">was the old<tspan x="0" dy="12">password, ask</tspan><tspan x="0" dy="12">the admin</tspan></text><path class="leg" d="M-5 -21Q0 -16 5 -21" style="stroke-width:2"/></g>
-</g></g></g></g>
+</g></g></g>
 <g id="hood">
 <path d="M330 186C290 190 288 232 298 256C272 300 264 350 260 388H410C406 340 398 296 366 256C376 222 368 184 330 186Z" fill="#5b4030"/>
 <path d="M336 202C312 206 312 240 324 254C344 260 360 246 360 228C359 212 350 202 336 202Z" fill="#1c1420"/>
